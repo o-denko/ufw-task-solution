@@ -12,14 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Generate a token
-        id: generate-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-    
+    steps:    
       - name: Checkout repository
         uses: actions/checkout@v6
 
@@ -60,7 +53,4 @@ jobs:
           fi
 
       - name: Final Step
-        env:
-          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
-        run: |
-          gh repo edit $GITHUB_REPOSITORY --visibility private --accept-visibility-change-consequences
+        run: 'echo SUCCESS'
